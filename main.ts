@@ -35,6 +35,7 @@ const MAX_OFF_PEAK = 0.6;
 const MOMENTUM_BACK = 200;
 const MIN_MOMENTUM = 0.99;
 const MAX_MOMENTUM = 1.38;
+const MAX_ENTRY_IDLE = 140; // primary dip must still be actively trading
 
 // sizing
 const TARGET_STAKE = 0.5;
@@ -241,6 +242,7 @@ await runBot({
           realSol >= MIN_REAL_SOL && rise >= MIN_RISE &&
           offPeak >= MIN_OFF_PEAK && offPeak <= MAX_OFF_PEAK &&
           momentum >= MIN_MOMENTUM && momentum <= MAX_MOMENTUM &&
+          slot - c.lastTradeSlot <= MAX_ENTRY_IDLE &&
           flow.buy >= MIN_FLOW_BUY && sellShare <= MAX_SELL_SHARE;
         const quota =
           !primary && behindPace && age >= 320 && c.trades >= 16 && c.buyers.size >= 8 &&
